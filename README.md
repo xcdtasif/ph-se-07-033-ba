@@ -5,10 +5,10 @@ the deposit through Stripe, and admins moderate the platform.
 
 | Link          | URL                                                            |
 | ------------- | -------------------------------------------------------------- |
-| Live site     | <https://ph-se-07-033-fa.vercel.app>                           |
 | Live API      | <https://ph-se-07-033-ba.vercel.app>                           |
-| Frontend repo | [ph-se-07-033-fa](https://github.com/xcdtasif/ph-se-07-033-fa) |
+| Live site     | <https://ph-se-07-033-fa.vercel.app>                           |
 | Backend repo  | [ph-se-07-033-ba](https://github.com/xcdtasif/ph-se-07-033-ba) |
+| Frontend repo | [ph-se-07-033-fa](https://github.com/xcdtasif/ph-se-07-033-fa) |
 
 ## Overview
 
