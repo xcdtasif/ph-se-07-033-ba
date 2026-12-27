@@ -116,6 +116,7 @@ The `201` response is a payment object with an extra `checkoutUrl` (the Stripe C
 | 409    | Property hidden or landlord banned    | `Property isn't available`             |
 | 429    | Stripe rate limit                     | `Payment provider is busy, try again`  |
 | 502    | Stripe rejected the request or failed | `Payment provider error`               |
+| 502    | Stripe returned no checkout URL       | `Couldn't create a checkout session`   |
 | 503    | Stripe unreachable                    | `Payment provider unavailable`         |
 
 A [hidden](property.md#visibility) property or a banned landlord blocks new checkouts, including reusing an open one.
