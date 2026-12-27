@@ -142,18 +142,19 @@ flow can be tried right away, more than once. The sample data is skipped when
 
 ### Scripts
 
-| Script                  | What it does                                      |
-| ----------------------- | ------------------------------------------------- |
-| `npm run dev`           | Start the server with reload                      |
-| `npm run build`         | Compile to `dist`                                 |
-| `npm start`             | Run the compiled server                           |
-| `npm run db:migrate`    | Format the schema and create or apply a migration |
-| `npm run db:generate`   | Generate the Prisma client and the ERD            |
-| `npm run db:delete`     | Delete all data. Refuses to run in production     |
-| `npm run db:seed`       | Seed the database                                 |
-| `npm run fmt`           | Format the code                                   |
-| `npm run lint`          | Lint the code and apply fixes                     |
-| `npm run stripe:listen` | Forward Stripe webhooks to the local server       |
+| Script                     | What it does                                        |
+| -------------------------- | --------------------------------------------------- |
+| `npm run dev`              | Start the server with reload                        |
+| `npm run build`            | Compile to `dist`                                   |
+| `npm start`                | Run the compiled server                             |
+| `npm run db:migrate`       | Format the schema and create or apply a migration   |
+| `npm run db:generate`      | Generate the Prisma client and the ERD              |
+| `npm run db:delete`        | Delete all data. Refuses to run in production       |
+| `npm run db:seed`          | Seed the database                                   |
+| `npm run db:upload-photos` | Upload the seeded properties' photos to UploadThing |
+| `npm run fmt`              | Format the code                                     |
+| `npm run lint`             | Lint the code and apply fixes                       |
+| `npm run stripe:listen`    | Forward Stripe webhooks to the local server         |
 
 ## API Docs
 
