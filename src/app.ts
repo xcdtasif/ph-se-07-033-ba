@@ -2,6 +2,7 @@ import cookieParser from "cookie-parser"
 import cors from "cors"
 import express from "express"
 import type { Application, Request, Response } from "express"
+import httpStatus from "http-status"
 
 import { env } from "./config/env.js"
 import { errorHandler } from "./middlewares/error-handler.js"
@@ -25,6 +26,7 @@ import { uploadRouter } from "./modules/upload/upload.routes.js"
 import { adminUserRouter } from "./modules/user/user.admin.routes.js"
 import { userRouter } from "./modules/user/user.routes.js"
 import "./types/express.js"
+import { sendResponse } from "./utils/send-response.js"
 
 const app: Application = express()
 
@@ -43,7 +45,11 @@ app.use(express.urlencoded({ extended: true }))
 app.use(cookieParser())
 
 app.get("/", (_req: Request, res: Response) => {
-  res.send("Server is running")
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Server is running",
+  })
 })
 
 // Auth
