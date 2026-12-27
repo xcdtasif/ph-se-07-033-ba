@@ -1,6 +1,7 @@
 import type { PropertyStatus } from "../../generated/prisma/enums.js"
 import { prisma } from "../../lib/prisma.js"
-import { PLACEHOLDER_IMAGE_URLS } from "../../modules/upload/upload.constants.js"
+import { PROPERTY_IMAGES } from "../../modules/upload/property-images.js"
+import { PLACEHOLDER_IMAGE_URL } from "../../modules/upload/upload.constants.js"
 import { logCount } from "../utils/log-count.js"
 import { BANNED_LANDLORD, LANDLORDS } from "./landlords.js"
 
@@ -412,7 +413,7 @@ export const seedProperties = async () => {
             : activeLandlordIds[index % activeLandlordIds.length]!,
         categoryId,
         // Two photos, the most a property takes, so the gallery shows its thumbnails
-        images: PLACEHOLDER_IMAGE_URLS,
+        images: PROPERTY_IMAGES[property.name] ?? [PLACEHOLDER_IMAGE_URL],
       }
     }),
   })
