@@ -285,7 +285,7 @@ const PROPERTIES: SeedProperty[] = [
     location: "Gulshan 2, Dhaka",
     rent: 47000,
     deposit: 94000,
-    landlord: "landlord01@gmail.com",
+    landlord: "landlord01@example.com",
   },
   {
     category: "Apartment",
@@ -294,7 +294,7 @@ const PROPERTIES: SeedProperty[] = [
     location: "Banani DOHS, Dhaka",
     rent: 25000,
     deposit: 50000,
-    landlord: "landlord01@gmail.com",
+    landlord: "landlord01@example.com",
   },
   {
     category: "House",
@@ -303,7 +303,7 @@ const PROPERTIES: SeedProperty[] = [
     location: "Purbachal, Dhaka",
     rent: 44000,
     deposit: 88000,
-    landlord: "landlord01@gmail.com",
+    landlord: "landlord01@example.com",
   },
   {
     category: "Apartment",
@@ -312,7 +312,7 @@ const PROPERTIES: SeedProperty[] = [
     location: "Rampura, Dhaka",
     rent: 22000,
     deposit: 44000,
-    landlord: "landlord01@gmail.com",
+    landlord: "landlord01@example.com",
   },
   {
     category: "Apartment",
@@ -321,7 +321,7 @@ const PROPERTIES: SeedProperty[] = [
     location: "Kalabagan, Dhaka",
     rent: 33000,
     deposit: 66000,
-    landlord: "landlord01@gmail.com",
+    landlord: "landlord01@example.com",
   },
   {
     category: "Commercial",
@@ -332,7 +332,7 @@ const PROPERTIES: SeedProperty[] = [
     rent: 19500,
     deposit: 39000,
     status: "UNAVAILABLE",
-    landlord: "landlord01@gmail.com",
+    landlord: "landlord01@example.com",
   },
   {
     category: "Apartment",
@@ -342,7 +342,7 @@ const PROPERTIES: SeedProperty[] = [
     rent: 17500,
     deposit: 35000,
     isHidden: true,
-    landlord: "landlord01@gmail.com",
+    landlord: "landlord01@example.com",
   },
 ]
 

@@ -129,8 +129,8 @@ data that covers each feature:
 
 | Data       | What it contains                                                                                 |
 | ---------- | ------------------------------------------------------------------------------------------------ |
-| Landlords  | Active landlords from `landlord01@gmail.com` up, and a banned `landlord04@gmail.com`             |
-| Tenants    | Active tenants from `tenant01@gmail.com` up, and a banned `tenant04@gmail.com`                   |
+| Landlords  | Active landlords from `landlord01@example.com` up, and a banned `landlord04@example.com`         |
+| Tenants    | Active tenants from `tenant01@example.com` up, and a banned `tenant04@example.com`               |
 | Properties | Spread across the active landlords, one hidden by an admin, and one owned by the banned landlord |
 | Requests   | Every status, enough for `tenant01`'s list to span more than one page                            |
 | Payments   | A `COMPLETED` payment for each active or completed rental, with no real Stripe session behind it |

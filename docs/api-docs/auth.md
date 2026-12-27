@@ -18,7 +18,7 @@ Returned by every auth endpoint that responds with a user. The password is never
 {
   "id": "6f1c2d3e-0000-4000-8000-000000000000",
   "name": "Tenant 01",
-  "email": "tenant01@gmail.com",
+  "email": "tenant01@example.com",
   "role": "TENANT",
   "isBanned": false,
   "createdAt": "2026-11-05T10:00:00.000Z",
@@ -48,7 +48,7 @@ Creates an account and signs the user in (sets both auth cookies).
 ```json
 {
   "name": "Tenant 11",
-  "email": "tenant11@gmail.com",
+  "email": "tenant11@example.com",
   "password": "1a2s3d4f",
   "role": "TENANT"
 }
@@ -81,7 +81,7 @@ Signs in and sets both auth cookies.
 
 ```json
 {
-  "email": "tenant11@gmail.com",
+  "email": "tenant11@example.com",
   "password": "1a2s3d4f"
 }
 ```
