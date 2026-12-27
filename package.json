@@ -63,6 +63,11 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
+  "overrides": {
+    "uploadthing": {
+      "effect": "3.20.0"
+    }
+  },
   "engines": {
     "node": "24.x"
   },
