@@ -346,65 +346,69 @@ export const seedRequests = async () => {
   })
   const propertiesByName = new Map(properties.map((property) => [property.name, property]))
 
-  await prisma.$transaction(async (tx) => {
-    for (const [index, seedRequest] of REQUESTS.entries()) {
-      const tenantId = tenantIds.get(seedRequest.tenant)
-      const property = propertiesByName.get(seedRequest.property)
+  // One query per row over the network takes longer than Prisma's default 5 seconds
+  await prisma.$transaction(
+    async (tx) => {
+      for (const [index, seedRequest] of REQUESTS.entries()) {
+        const tenantId = tenantIds.get(seedRequest.tenant)
+        const property = propertiesByName.get(seedRequest.property)
 
-      if (!tenantId) {
-        throw new Error(`Seed tenant ${seedRequest.tenant} not found, seed users first`)
-      }
+        if (!tenantId) {
+          throw new Error(`Seed tenant ${seedRequest.tenant} not found, seed users first`)
+        }
 
-      if (!property) {
-        throw new Error(`Seed property ${seedRequest.property} not found, seed properties first`)
-      }
+        if (!property) {
+          throw new Error(`Seed property ${seedRequest.property} not found, seed properties first`)
+        }
 
-      const createdAt = new Date(Date.now() - (REQUESTS.length - index) * DAY)
+        const createdAt = new Date(Date.now() - (REQUESTS.length - index) * DAY)
 
-      const request = await tx.request.create({
-        data: {
-          tenantId,
-          propertyId: property.id,
-          message: seedRequest.message,
-          status: seedRequest.status,
-          createdAt,
-        },
-      })
-
-      // There's no Stripe session behind these payments, they only show a paid deposit
-      if (seedRequest.status === "ACTIVE" || seedRequest.status === "COMPLETED") {
-        await tx.payment.create({
-          data: {
-            requestId: request.id,
-            stripeSessionId: `cs_test_seed_${index + 1}`,
-            amount: property.deposit,
-            status: "COMPLETED",
-          },
-        })
-      }
-
-      if (seedRequest.review) {
-        await tx.review.create({
+        const request = await tx.request.create({
           data: {
             tenantId,
             propertyId: property.id,
-            requestId: request.id,
-            ...seedRequest.review,
+            message: seedRequest.message,
+            status: seedRequest.status,
             createdAt,
           },
         })
-      }
 
-      // As the request flow leaves them: approved reserves the property, a paid deposit rents it
-      if (seedRequest.status === "APPROVED") {
-        await tx.property.update({ where: { id: property.id }, data: { status: "RESERVED" } })
-      }
+        // There's no Stripe session behind these payments, they only show a paid deposit
+        if (seedRequest.status === "ACTIVE" || seedRequest.status === "COMPLETED") {
+          await tx.payment.create({
+            data: {
+              requestId: request.id,
+              stripeSessionId: `cs_test_seed_${index + 1}`,
+              amount: property.deposit,
+              status: "COMPLETED",
+            },
+          })
+        }
 
-      if (seedRequest.status === "ACTIVE") {
-        await tx.property.update({ where: { id: property.id }, data: { status: "RENTED" } })
+        if (seedRequest.review) {
+          await tx.review.create({
+            data: {
+              tenantId,
+              propertyId: property.id,
+              requestId: request.id,
+              ...seedRequest.review,
+              createdAt,
+            },
+          })
+        }
+
+        // As the request flow leaves them: approved reserves the property, a paid deposit rents it
+        if (seedRequest.status === "APPROVED") {
+          await tx.property.update({ where: { id: property.id }, data: { status: "RESERVED" } })
+        }
+
+        if (seedRequest.status === "ACTIVE") {
+          await tx.property.update({ where: { id: property.id }, data: { status: "RENTED" } })
+        }
       }
-    }
-  })
+    },
+    { timeout: 60_000 },
+  )
 
   logCount(REQUESTS.length, "request", "requests", "seeded")
   logCount(paid, "payment", "payments", "seeded")
