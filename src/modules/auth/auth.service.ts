@@ -2,6 +2,7 @@ import httpStatus from "http-status"
 
 import { prisma } from "../../lib/prisma.js"
 import { AppError } from "../../utils/app-error.js"
+import { getActiveUser } from "./auth.active-user.js"
 import type { LoginUserPayload, SignupUserPayload } from "./auth.schema.js"
 import { authUtils } from "./auth.utils.js"
 
@@ -63,19 +64,7 @@ const loginUser = async (payload: LoginUserPayload) => {
 
 const refreshTokens = async (token: string) => {
   const { userId } = authUtils.verifyRefreshToken(token)
-
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    omit: { password: true },
-  })
-
-  if (!user) {
-    throw new AppError(httpStatus.UNAUTHORIZED, "Account not found, please log in again")
-  }
-
-  if (user.isBanned) {
-    throw new AppError(httpStatus.FORBIDDEN, "Your account has been banned")
-  }
+  const user = await getActiveUser(userId)
 
   const { accessToken, refreshToken } = authUtils.generateTokens(user)
 
