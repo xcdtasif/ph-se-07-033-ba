@@ -1,16 +1,14 @@
 import z from "zod"
 
+import { searchQuerySchema } from "../../utils/list-query.js"
+
 export const categoryIdParamsSchema = z.strictObject({
   id: z.uuid(),
 })
 
 export type CategoryIdParams = z.output<typeof categoryIdParamsSchema>
 
-export const adminCategoryListQuerySchema = z.strictObject({
-  page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(50).default(10),
-  search: z.string().trim().min(1).max(100).optional(),
-})
+export const adminCategoryListQuerySchema = searchQuerySchema
 
 export type AdminCategoryListQuery = z.output<typeof adminCategoryListQuerySchema>
 

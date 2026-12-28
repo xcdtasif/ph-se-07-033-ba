@@ -1,6 +1,7 @@
 import z from "zod"
 
 import { RequestStatus } from "../../generated/prisma/enums.js"
+import { pageQuerySchema } from "../../utils/list-query.js"
 
 const requestStatusSchema = z.enum(RequestStatus)
 
@@ -17,9 +18,7 @@ export const createRequestSchema = z.strictObject({
 
 export type CreateRequestPayload = z.output<typeof createRequestSchema>
 
-export const requestListQuerySchema = z.strictObject({
-  page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(50).default(10),
+export const requestListQuerySchema = pageQuerySchema.extend({
   status: requestStatusSchema.optional(),
 })
 

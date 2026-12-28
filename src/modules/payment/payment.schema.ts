@@ -1,5 +1,7 @@
 import z from "zod"
 
+import { pageQuerySchema } from "../../utils/list-query.js"
+
 const paymentStatusSchema = z.enum(["PENDING", "COMPLETED", "FAILED"])
 
 export const createPaymentSchema = z.strictObject({
@@ -8,9 +10,7 @@ export const createPaymentSchema = z.strictObject({
 
 export type CreatePaymentPayload = z.output<typeof createPaymentSchema>
 
-export const paymentListQuerySchema = z.strictObject({
-  page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(50).default(10),
+export const paymentListQuerySchema = pageQuerySchema.extend({
   status: paymentStatusSchema.optional(),
   // The Stripe Checkout session id, as the success redirect's session_id gives it
   sessionId: z.string().trim().min(1).max(255).optional(),

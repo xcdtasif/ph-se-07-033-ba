@@ -2,6 +2,7 @@ import z from "zod"
 
 import { PropertyStatus } from "../../generated/prisma/enums.js"
 import { UPLOAD_URL_PREFIX } from "../../lib/uploadthing.js"
+import { searchQuerySchema } from "../../utils/list-query.js"
 
 /*
 Stripe charges the deposit and accepts at most 8 digits in the smallest unit (paisa), so every
@@ -53,11 +54,8 @@ export const updatePropertySchema = createPropertySchema
 
 export type UpdatePropertyPayload = z.output<typeof updatePropertySchema>
 
-export const propertyListQuerySchema = z
-  .strictObject({
-    page: z.coerce.number().int().min(1).default(1),
-    limit: z.coerce.number().int().min(1).max(50).default(10),
-    search: z.string().trim().min(1).max(100).optional(),
+export const propertyListQuerySchema = searchQuerySchema
+  .extend({
     categoryId: z.uuid().optional(),
     minRent: z.coerce.number().nonnegative().optional(),
     maxRent: z.coerce.number().nonnegative().optional(),
@@ -70,10 +68,7 @@ export const propertyListQuerySchema = z
 
 export type PropertyListQuery = z.output<typeof propertyListQuerySchema>
 
-export const adminPropertyListQuerySchema = z.strictObject({
-  page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(50).default(10),
-  search: z.string().trim().min(1).max(100).optional(),
+export const adminPropertyListQuerySchema = searchQuerySchema.extend({
   landlordId: z.uuid().optional(),
   status: z.enum(PropertyStatus).optional(),
   isHidden: z

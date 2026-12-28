@@ -1,5 +1,7 @@
 import z from "zod"
 
+import { pageQuerySchema } from "../../utils/list-query.js"
+
 export const propertyReviewsParamsSchema = z.strictObject({
   propertyId: z.uuid(),
 })
@@ -20,10 +22,7 @@ export const createReviewSchema = z.strictObject({
 
 export type CreateReviewPayload = z.output<typeof createReviewSchema>
 
-export const reviewListQuerySchema = z.strictObject({
-  page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(50).default(10),
-})
+export const reviewListQuerySchema = pageQuerySchema
 
 export type ReviewListQuery = z.output<typeof reviewListQuerySchema>
 
