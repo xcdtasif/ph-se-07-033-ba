@@ -3,12 +3,10 @@
 REST API for a rental property marketplace. Landlords list properties, tenants request them and pay
 the deposit through Stripe, and admins moderate the platform.
 
-| Link          | URL                                                          |
-| ------------- | ------------------------------------------------------------ |
-| Live API      | <https://ph-se-07-033-ba.vercel.app>                         |
-| Live site     | <https://ph-se-07-033-fa.vercel.app>                         |
-| API docs      | <https://documenter.getpostman.com/view/55697110/2sBYHaQHjE> |
-| Frontend repo | <https://github.com/xcdtasif/ph-se-07-033-fa>                |
+| Link     | URL                                                          |
+| -------- | ------------------------------------------------------------ |
+| Live API | <https://ph-se-07-033-ba.vercel.app>                         |
+| API docs | <https://documenter.getpostman.com/view/55697110/2sBYHaQHjE> |
 
 ## Overview
 
