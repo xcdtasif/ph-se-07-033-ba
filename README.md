@@ -7,7 +7,7 @@ the deposit through Stripe, and admins moderate the platform.
 | ------------- | -------------------------------------------------------------- |
 | Live API      | <https://ph-se-07-033-ba.vercel.app>                           |
 | Live site     | <https://ph-se-07-033-fa.vercel.app>                           |
-| Backend repo  | [ph-se-07-033-ba](https://github.com/xcdtasif/ph-se-07-033-ba) |
+| API docs      | <https://documenter.getpostman.com/view/55697110/2sBYHaQHjE>   |
 | Frontend repo | [ph-se-07-033-fa](https://github.com/xcdtasif/ph-se-07-033-fa) |
 
 ## Overview
@@ -172,9 +172,7 @@ validation rules and responses.
 | [Review](docs/api-docs/review.md)     | Property reviews, tenant reviews, admin moderation   |
 | [Upload](docs/api-docs/upload.md)     | Property image uploads through UploadThing           |
 
-The endpoints are also published as
-[Postman Docs](https://documenter.getpostman.com/view/55697110/2sBYHaQHjE). To run the requests
-against your own server, see the [Postman Guide](docs/postman-guide.md).
+To run the requests in Postman, see the [Postman Guide](docs/postman-guide.md).
 
 ### Conventions
 
